@@ -55,7 +55,7 @@ def get_padding_tokens_ids(tokenizer):
     return padding_token_ids
 
 
-class VLM_SFT_DataCollator:
+class VLMSFTDataCollator:
     """
     VLM custom data collator for SFT training.
     """
@@ -225,7 +225,7 @@ def main(script_args, training_args, model_args):
     ###############
     # Setup trainer
     ###############
-    data_collator = VLM_SFT_DataCollator(processor)
+    data_collator = VLMSFTDataCollator(processor)
 
     trainer = SFTTrainer(
         model=model,

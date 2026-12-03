@@ -43,7 +43,7 @@ class VLMScriptArguments(ScriptArguments):
     min_image_height: int = field(default=128, metadata={"help": "Min height e.g 128."})
 
 
-class VLM_GRPO_DataCollator:
+class VLMGRPODataCollator:
     """
     VLM custom data collator for GRPO training, mainly to loads and resize images on the fly.
     """
@@ -168,14 +168,14 @@ def main(script_args, training_args, model_args):
     ########################
     # Setup reward functions
     ########################
-    REWARD_FUNCS_REGISTRY = {
+    reward_funcs_registry = {
         "accuracy": accuracy_reward,
         "format": format_reward,
         "tag_count": tag_count_reward,
         "accuracy_reward_hard": accuracy_reward_hard,
         "soft_overshort_punishment": get_soft_overshort_punishment,
     }
-    reward_funcs = [REWARD_FUNCS_REGISTRY[func] for func in script_args.reward_funcs]
+    reward_funcs = [reward_funcs_registry[func] for func in script_args.reward_funcs]
 
     ###############
     # GRPO trainer
@@ -188,7 +188,7 @@ def main(script_args, training_args, model_args):
     )
 
     # streaming is not supported for grpo yet, so we load images on the fly in custom data_collator
-    trainer.data_collator = VLM_GRPO_DataCollator(image_dir=script_args.image_dir, min_pixels=min_pixels, max_pixels=max_pixels)
+    trainer.data_collator = VLMGRPODataCollator(image_dir=script_args.image_dir, min_pixels=min_pixels, max_pixels=max_pixels)
 
     ###############
     # Training loop

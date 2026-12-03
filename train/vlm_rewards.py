@@ -48,19 +48,19 @@ def accuracy_reward(completions, solution, **kwargs):
 
     contents = [completion[0]["content"] for completion in completions]
     rewards = []
-    CX_list = set([e.lower() for e in CX.get_list()])
+    cx_list = set([e.lower() for e in CX.get_list()])
 
     for content, sol in zip(contents, solution):
         # print(f"content: {content}  sol: {sol}\n\n")
         gold_parsed = set([e.strip().lower() for e in sol.strip().split(",")])
-        gold_parsed = gold_parsed & CX_list  # filter
+        gold_parsed = gold_parsed & cx_list  # filter
 
         pattern = r"<answer>(.*?)</answer>"
         match = re.search(pattern, content, re.DOTALL)
         if match:
             answer_parsed = match.group(1)
             answer_parsed = set([e.strip().lower() for e in answer_parsed.strip().split(",")])
-            answer_parsed = answer_parsed & CX_list  # filter
+            answer_parsed = answer_parsed & cx_list  # filter
 
             intersect = gold_parsed & answer_parsed
             union = gold_parsed | answer_parsed
