@@ -1,4 +1,4 @@
-# Minimal config for tooling (pre-commit, ruff). NV-Generate-CTMR has no installable package.
+# Minimal config for tooling (pre-commit, ruff). NV-Reason-CXR has no installable package.
 
 [tool.ruff]
 target-version = "py311"
